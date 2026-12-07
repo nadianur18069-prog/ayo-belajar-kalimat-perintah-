@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ayo Belajar Kalimat Perintah!</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff6d6;--card:#fff;--ink:#2d2a4a;--p:#ff6b9d;--b:#4dabf7;--g:#51cf66;--y:#ffd43b;--o:#ff922b;--r:#ff6b6b;--soft:#e8f4ff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1f1d3a;--card:#2e2b52;--ink:#fff7e0;--soft:#3a3768;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1f1d3a;--card:#2e2b52;--ink:#fff7e0;--soft:#3a3768;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Fredoka','Comic Sans MS','Trebuchet MS',sans-serif;font-size:19px;min-height:100vh}
+#bar{height:12px;background:var(--soft);margin:12px 16px 0;border-radius:9px;overflow:hidden}
+#bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--p),var(--o),var(--y));border-radius:9px;transition:width .5s}
+#app{max-width:760px;margin:0 auto;padding:14px 16px 90px}
+.card{background:var(--card);border-radius:28px;padding:22px;box-shadow:0 8px 0 rgba(0,0,0,.08);animation:in .45s ease}
+@keyframes in{from{opacity:0;transform:translateY(24px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes bob{50%{transform:translateY(-14px) rotate(4deg)}}
+@keyframes pop{0%{transform:scale(.6)}70%{transform:scale(1.08)}100%{transform:scale(1)}}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+h1{font-size:clamp(28px,7vw,44px);margin:6px 0;color:var(--p);line-height:1.15}
+h2{font-size:clamp(23px,5.5vw,32px);margin:0 0 12px;color:var(--b)}
+.hero{text-align:center}
+.big{font-size:84px;display:inline-block;animation:bob 2.2s ease-in-out infinite}
+.pill{display:inline-block;background:var(--y);color:#3a2f00;border-radius:99px;padding:5px 16px;font-weight:700;margin:4px}
+.btn{font:inherit;font-weight:700;border:0;border-radius:18px;padding:12px 22px;color:#fff;background:var(--b);box-shadow:0 5px 0 rgba(0,0,0,.18);cursor:pointer;margin:6px 4px;transition:transform .1s}
+.btn:active{transform:translateY(4px);box-shadow:none}
+.btn.g{background:var(--g)}.btn.p{background:var(--p)}.btn.o{background:var(--o)}
+.opt{display:block;width:100%;text-align:left;background:var(--soft);color:var(--ink);box-shadow:0 4px 0 rgba(0,0,0,.1)}
+.opt.ok{background:var(--g);color:#fff;animation:pop .4s}.opt.no{background:var(--r);color:#fff}
+.sent{background:var(--soft);border-radius:18px;padding:12px 16px;margin:10px 0;border-left:8px solid var(--o)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.flip{border-radius:22px;padding:14px;text-align:center;color:#fff;cursor:pointer;min-height:170px;box-shadow:0 6px 0 rgba(0,0,0,.15);transition:transform .2s}
+.flip:hover{transform:rotate(-2deg) scale(1.03)}
+.flip b{font-size:22px;display:block}.flip span{font-size:40px}
+.flip small{display:block;margin-top:6px;font-size:16px;background:rgba(255,255,255,.25);border-radius:12px;padding:6px}
+.chip{font:inherit;background:var(--y);color:#3a2f00;border:0;border-radius:14px;padding:8px 14px;margin:4px;font-weight:700;box-shadow:0 4px 0 rgba(0,0,0,.15);cursor:pointer}
+.chip.used{opacity:.3;pointer-events:none}
+.slot{min-height:54px;border:3px dashed var(--b);border-radius:16px;padding:8px;margin:10px 0;font-weight:700}
+.fb{margin-top:14px;padding:14px 16px;border-radius:20px;animation:pop .4s;font-weight:600}
+.fb.good{background:#d3f9d8;color:#1b4d26}.fb.bad{background:#ffe3e3;color:#7a1f1f}
+select,input{font:inherit;border:3px solid var(--b);border-radius:14px;padding:8px 10px;background:var(--card);color:var(--ink);max-width:100%}
+input{width:100%}
+.row{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:8px 0}
+.nav{position:fixed;left:0;right:0;bottom:0;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));display:flex;justify-content:space-between;background:linear-gradient(transparent,var(--bg) 40%)}
+.stars{font-size:46px}.conf{position:fixed;top:-40px;font-size:28px;animation:fall 3.5s linear forwards;z-index:9;pointer-events:none}
+</style>
+</head>
+<body>
+<div id="bar"><i></i></div>
+<div id="app"></div>
+<div class="nav"><button class="btn" id="prev">◀ Kembali</button><button class="btn g" id="next">Lanjut ▶</button></div>
+<script>
+var T=["Perintah","Ajakan","Larangan","Permintaan"];
+var Q=[
+{t:"mc",q:"Kalimat perintah adalah kalimat yang isinya …",o:["bertanya sesuatu","menyuruh orang melakukan sesuatu","menceritakan kejadian"],a:1,e:"Kalimat perintah dipakai untuk menyuruh atau meminta orang lain melakukan sesuatu."},
+{t:"mc",q:"Kalimat perintah biasanya diakhiri tanda …",o:["titik (.)","tanya (?)","seru (!)"],a:2,e:"Kalimat perintah diakhiri tanda seru (!) supaya terdengar tegas."},
+{t:"mc",q:"Mana yang termasuk kalimat perintah?",o:["Ibu memasak nasi.","Tolong ambilkan bukuku!","Siapa namamu?"],a:1,e:"“Tolong ambilkan bukuku!” meminta orang melakukan sesuatu. Dua lainnya kalimat berita dan tanya."},
+{t:"mc",q:"“Jangan membuang sampah sembarangan!” termasuk kalimat …",o:["ajakan","larangan","permintaan"],a:1,e:"Kata “jangan” menandakan kalimat larangan."},
+{t:"mc",q:"“Ayo kita bermain bola!” termasuk kalimat …",o:["ajakan","larangan","pertanyaan"],a:0,e:"Kata “ayo” menandakan kalimat ajakan."},
+{t:"tf",q:"“Tolong bantu ibu menyapu lantai!” adalah kalimat perintah.",a:true,e:"Benar! Kalimat ini meminta kita melakukan sesuatu, yaitu membantu ibu."},
+{t:"tf",q:"“Adik sedang makan nasi.” adalah kalimat perintah.",a:false,e:"Kalimat itu hanya bercerita (kalimat berita). Tidak ada yang disuruh."},
+{t:"tf",q:"“Jangan berlari di kelas!” adalah kalimat larangan.",a:true,e:"Benar! Kata “jangan” dipakai untuk melarang."},
+{t:"mt",q:"Pasangkan kalimat dengan jenisnya!",p:[["Tutup pintu kelas!",0],["Ayo kita belajar bersama!",1],["Jangan menyontek!",2],["Tolong pinjamkan penggaris!",3]],e:"Perintah: menyuruh langsung. Ajakan: pakai “ayo”. Larangan: pakai “jangan”. Permintaan: pakai “tolong”."},
+{t:"mt",q:"Pasangkan kata penanda dengan jenisnya!",p:[["Kata “Ayo”",1],["Kata “Jangan”",2],["Kata “Tolong”",3],["Diawali kata kerja (Bacalah)",0]],e:"Ayo = ajakan, Jangan = larangan, Tolong = permintaan, kata kerja di awal = perintah."}
+];
+var good=["Hebat sekali! 🌟","Pintar! Kamu juara! 🏆","Keren! Pertahankan ya! 🎉","Wow, jawabanmu tepat! 👏"];
+var bad=["Tidak apa-apa, ayo coba lagi nanti! 💪","Semangat! Salah itu bagian dari belajar. 🌈","Kamu pasti bisa, jangan menyerah! 🚀"];
+var S={i:0,name:"",score:0,done:{}};
+var slides=[];
+function $(h){var d=document.createElement("div");d.innerHTML=h;return d}
+function el(id){return document.getElementById(id)}
+
+slides.push(function(){return '<div class="card hero"><div class="big">🦉</div><h1>Ayo Belajar<br>Kalimat Perintah!</h1><span class="pill">📚 Bahasa Indonesia</span><span class="pill">🎒 Kelas 2 SD</span><p>Halo, teman-teman! Aku Pak Hibo. Ayo belajar sambil bermain!</p><p>Siapa namamu?</p><input id="nm" placeholder="Tulis namamu di sini ✏️" value="'+S.name.replace(/"/g,"")+'" oninput="S.name=this.value"></div>'});
+
+slides.push(function(){return '<div class="card"><h2>🎯 Tujuan Belajar</h2><p>Setelah belajar, kamu bisa:</p><div class="sent">⭐ Mengenal macam-macam kalimat perintah.</div><div class="sent">⭐ Membuat contoh kalimat perintah sendiri.</div><div class="sent">⭐ Mengerjakan kuis dengan percaya diri!</div></div>'});
+
+slides.push(function(){return '<div class="card"><h2>📖 Apa Itu Kalimat Perintah?</h2><div class="hero"><span class="big" style="font-size:64px">👩‍🏫</span></div><p>Kalimat perintah adalah kalimat untuk <b>menyuruh</b> atau <b>meminta</b> orang melakukan sesuatu. Diakhiri tanda seru <b>( ! )</b>.</p><div class="sent">🧼 Cucilah tanganmu!</div><div class="sent">📕 Bukalah bukumu!</div><div class="sent">🪑 Duduklah dengan rapi!</div></div>'});
+
+slides.push(function(){
+var d=[["📢","Perintah","#ff6b6b","Tutup pintu itu!"],["🤝","Ajakan","#4dabf7","Ayo bermain bersama!"],["🚫","Larangan","#ff922b","Jangan berlari di kelas!"],["🙏","Permintaan","#51cf66","Tolong ambilkan bukuku!"]];
+return '<div class="card"><h2>🎨 4 Macam Kalimat Perintah</h2><p>Ketuk kartunya untuk melihat contoh!</p><div class="grid">'+d.map(function(x){return '<div class="flip" style="background:'+x[2]+'" onclick="this.querySelector(\'small\').style.display=\'block\'"><span>'+x[0]+'</span><b>'+x[1]+'</b><small style="display:none">'+x[3]+'</small></div>'}).join("")+'</div></div>'});
+
+var B=[{w:["Rapikan","mejamu","sekarang!"]},{w:["Jangan","berlari","di","kelas!"]}];
+var bs={};
+function mk(k){var w=B[k].w,idx=w.map(function(_,i){return i}).reverse();bs[k]={pick:[],idx:idx}}
+slides.push(function(){
+if(!bs[0]){mk(0);mk(1)}
+var h='<div class="card"><h2>🎮 Susun Kalimat</h2><p>Ketuk kata sesuai urutan agar menjadi kalimat perintah!</p>';
+for(var k=0;k<2;k++){h+='<div id="b'+k+'"></div>'}
+h+='<hr><h2>✍️ Ayo Buat Sendiri!</h2><p>Tulis satu kalimat perintahmu:</p><input id="own" placeholder="Contoh: Tolong tutup jendela!"><button class="btn p" onclick="own()">Periksa ✨</button><div id="ownfb"></div></div>';
+return h});
+function drawB(k){
+var w=B[k].w,s=bs[k],h='<div class="slot">'+(s.pick.length?s.pick.map(function(i){return w[i]}).join(" "):"👆 kalimatmu muncul di sini")+'</div>';
+s.idx.forEach(function(i){h+='<button class="chip'+(s.pick.indexOf(i)>-1?" used":"")+'" onclick="pk('+k+','+i+')">'+w[i]+'</button>'});
+h+='<button class="chip" style="background:var(--soft);color:var(--ink)" onclick="mk('+k+');drawB('+k+')">↺ Ulang</button>';
+if(s.pick.length===w.length){var ok=s.pick.every(function(v,j){return v===j});h+='<div class="fb '+(ok?"good":"bad")+'">'+(ok?"Hebat! Kalimatmu benar! 🎉":"Hampir! Coba urutkan lagi ya. Semangat! 💪")+'</div>'}
+el("b"+k).innerHTML=h}
+function pk(k,i){bs[k].pick.push(i);drawB(k)}
+function own(){var v=el("own").value.trim(),f=el("ownfb");
+if(!v){f.innerHTML='<div class="fb bad">Tulis dulu kalimatmu ya! ✏️</div>';return}
+var ok=/!$/.test(v);f.innerHTML=ok?'<div class="fb good">Keren'+(S.name?", "+S.name:"")+'! Kalimatmu sudah memakai tanda seru. Kamu pandai! 🌟</div>':'<div class="fb bad">Bagus idenya! Jangan lupa tanda seru (!) di akhir kalimat perintah. Ayo coba lagi! 💪</div>'}
+
+Q.forEach(function(q,n){slides.push(function(){
+var h='<div class="card"><span class="pill">Soal '+(n+1)+' / 10</span><span class="pill" style="background:var(--p);color:#fff">'+({mc:"Pilihan Ganda",tf:"Benar - Salah",mt:"Mencocokkan"}[q.t])+'</span><h2 style="color:var(--ink)">'+q.q+'</h2>';
+if(q.t==="mc")h+=q.o.map(function(o,i){return '<button class="btn opt" id="o'+i+'" onclick="ans('+n+','+i+')">'+"ABC"[i]+". "+o+'</button>'}).join("");
+if(q.t==="tf")h+='<div class="row"><button class="btn g" style="flex:1" id="o1" onclick="ans('+n+',true)">✅ Benar</button><button class="btn p" style="flex:1" id="o0" onclick="ans('+n+',false)">❌ Salah</button></div>';
+if(q.t==="mt")h+=q.p.map(function(p,i){return '<div class="row"><b>'+p[0]+'</b><select id="s'+i+'"><option value="">Pilih…</option>'+T.map(function(t,j){return '<option value="'+j+'">'+t+'</option>'}).join("")+'</select></div>'}).join("")+'<button class="btn o" onclick="mt('+n+')">Periksa Jawaban ✔️</button>';
+return h+'<div id="fb"></div></div>'})});
+
+function fb(n,ok){
+if(S.done[n]!==undefined)return;S.done[n]=ok;if(ok)S.score++;
+var f=el("fb");f.innerHTML=ok?'<div class="fb good">'+good[n%4]+'<br>'+Q[n].e+'</div>':'<div class="fb bad">'+bad[n%3]+'<br>💡 '+Q[n].e+'</div>'}
+function ans(n,v){if(S.done[n]!==undefined)return;var q=Q[n],ok=q.t==="mc"?v===q.a:v===q.a;
+if(q.t==="mc"){el("o"+v).classList.add(ok?"ok":"no");el("o"+q.a).classList.add("ok")}
+fb(n,ok)}
+function mt(n){if(S.done[n]!==undefined)return;var q=Q[n],ok=true;
+q.p.forEach(function(p,i){var s=el("s"+i);if(s.value===""){ok=null}else if(+s.value!==p[1])ok=ok&&false});
+if(ok===null){el("fb").innerHTML='<div class="fb bad">Pilih semua jawaban dulu ya! 😊</div>';return}
+q.p.forEach(function(p,i){var s=el("s"+i);s.style.borderColor=+s.value===p[1]?"var(--g)":"var(--r)"});
+fb(n,ok)}
+
+slides.push(function(){
+var sc=S.score*10,st=sc>=80?"⭐⭐⭐":sc>=50?"⭐⭐":"⭐";
+var m=sc>=80?"Luar biasa! Kamu jagoan kalimat perintah! 🏆":sc>=50?"Bagus! Sedikit lagi kamu mahir. Ayo belajar lagi! 💪":"Jangan sedih, belajar itu butuh waktu. Ayo coba lagi, kamu pasti bisa! 🌈";
+if(sc>=50)setTimeout(confetti,200);
+return '<div class="card hero"><div class="big">🏆</div><h1>Hasil Kuis'+(S.name?" "+S.name:"")+'</h1><div class="stars">'+st+'</div><h2>Nilai: '+sc+'</h2><p>Benar '+S.score+' dari 10 soal.</p><div class="fb good">'+m+'</div></div>'});
+
+slides.push(function(){return '<div class="card"><h2>💭 Refleksi Diri</h2><p>Bagaimana perasaanmu setelah belajar hari ini?</p><div class="row"><button class="btn g" onclick="rf(0)">😄 Paham sekali</button><button class="btn o" onclick="rf(1)">🙂 Lumayan paham</button><button class="btn p" onclick="rf(2)">🤔 Masih belajar</button></div><div id="rfb"></div><div class="sent">✨ Sebutkan 1 jenis kalimat perintah yang kamu ingat!</div><div class="sent">✨ Buat 1 kalimat perintah untuk temanmu di rumah!</div><p class="hero" style="text-align:center">Terima kasih sudah belajar! 🎉🦉</p><div style="text-align:center"><button class="btn" onclick="S={i:0,name:S.name,score:0,done:{}};bs={};go()">🔄 Belajar Lagi</button></div></div>'});
+function rf(k){el("rfb").innerHTML='<div class="fb good">'+["Hebat! Kamu siap jadi guru kecil untuk temanmu! 🌟","Bagus! Terus berlatih, kamu akan makin pintar! 💪","Tidak apa-apa. Ulangi materinya pelan-pelan, kamu pasti bisa! 🌈"][k]+'</div>'}
+function confetti(){["🎉","⭐","🎈","✨","🌟"].forEach(function(c,j){for(var i=0;i<6;i++){var s=document.createElement("span");s.className="conf";s.textContent=c;s.style.left=Math.random()*95+"%";s.style.animationDelay=Math.random()*1.5+"s";document.body.appendChild(s);setTimeout(function(x){x.remove()},5500,s)}})}
+
+function go(){
+el("app").innerHTML=slides[S.i]();
+el("bar").firstChild.style.width=((S.i+1)/slides.length*100)+"%";
+el("prev").style.visibility=S.i?"visible":"hidden";
+el("next").textContent=S.i===slides.length-1?"Selesai 🎉":"Lanjut ▶";
+if(S.i===4){drawB(0);drawB(1)}
+if(S.i>=5&&S.i<15&&S.done[S.i-5]!==undefined){var n=S.i-5;el("fb").innerHTML='<div class="fb '+(S.done[n]?"good":"bad")+'">'+(S.done[n]?"Kamu sudah menjawab dengan benar! 🌟":"Kamu sudah menjawab soal ini. "+Q[n].e)+'</div>'}
+window.scrollTo(0,0)}
+el("prev").onclick=function(){if(S.i>0){S.i--;go()}};
+el("next").onclick=function(){if(S.i<slides.length-1){S.i++;go()}else{confetti()}};
+go();
+</script>
+</body>
+</html>
